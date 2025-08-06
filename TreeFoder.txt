@@ -1,0 +1,93 @@
+KOLP/
+├── client/                           # Thư mục front-end (ReactJS)
+│   ├── public/                       # Tài nguyên tĩnh
+│   │   ├── index.html                # File HTML chính
+│   │   ├── favicon.ico               # Icon website
+│   │   └── manifest.json             # Cấu hình PWA (nếu có)
+│   ├── src/                          # Mã nguồn front-end
+│   │   ├── assets/                   # Tài nguyên (hình ảnh, font, v.v.)
+│   │   │   ├── images/               # Hình ảnh giao diện
+│   │   │   └── styles/               # File CSS/SCSS hoặc TailwindCSS config
+│   │   ├── components/               # Các component React tái sử dụng
+│   │   │   ├── common/               # Component chung (Button, Modal, v.v.)
+│   │   │   ├── auth/                 # Component cho đăng nhập/đăng ký
+│   │   │   ├── course/               # Component liên quan khóa học
+│   │   │   ├── dashboard/            # Component cho dashboard (admin, student, instructor)
+│   │   │   └── chatbot/              # Component cho AI Chatbot
+│   │   ├── pages/                    # Các trang chính (React Router)
+│   │   │   ├── Home.js               # Trang chủ
+│   │   │   ├── Login.js              # Trang đăng nhập
+│   │   │   ├── Register.js           # Trang đăng ký
+│   │   │   ├── CourseList.js         # Trang danh sách khóa học
+│   │   │   ├── CourseDetail.js       # Trang chi tiết khóa học
+│   │   │   ├── DashboardAdmin.js     # Dashboard quản trị viên
+│   │   │   ├── DashboardStudent.js   # Dashboard sinh viên
+│   │   │   ├── DashboardInstructor.js # Dashboard giảng viên
+│   │   │   └── NotFound.js           # Trang lỗi 404
+│   │   ├── redux/                    # Quản lý trạng thái (Redux Toolkit)
+│   │   │   ├── slices/               # Các slice (auth, course, user, v.v.)
+│   │   │   │   ├── authSlice.js      # Trạng thái đăng nhập/xác thực
+│   │   │   │   ├── courseSlice.js    # Trạng thái khóa học
+│   │   │   │   └── userSlice.js      # Trạng thái người dùng
+│   │   │   ├── api/                  # RTK Query API
+│   │   │   │   ├── courseApi.js      # API cho khóa học
+│   │   │   │   ├── userApi.js        # API cho người dùng
+│   │   │   │   └── analyticsApi.js   # API cho phân tích AI
+│   │   │   └── store.js              # Cấu hình Redux store
+│   │   ├── routes/                   # Cấu hình điều hướng (React Router)
+│   │   │   ├── index.js              # Cấu hình route chính
+│   │   │   └── PrivateRoute.js       # Route bảo mật (yêu cầu đăng nhập)
+│   │   ├── services/                 # Các service gọi API
+│   │   │   ├── api.js                # Cấu hình Axios hoặc fetch
+│   │   │   ├── authService.js        # Service cho xác thực
+│   │   │   └── courseService.js      # Service cho khóa học
+│   │   ├── utils/                    # Hàm tiện ích
+│   │   │   ├── debounce.js           # Hàm debounce cho tìm kiếm
+│   │   │   └── format.js             # Hàm format dữ liệu (ngày, giá, v.v.)
+│   │   ├── App.js                    # Component chính
+│   │   ├── index.js                  # Entry point
+│   │   └── tailwind.config.js        # Cấu hình TailwindCSS
+│   ├── Dockerfile                    # Container hóa front-end
+│   ├── package.json                  # Quản lý dependencies
+│   └── .env                          # Biến môi trường (API URL, v.v.)
+│
+├── server/                           # Thư mục back-end (NodeJS)
+│   ├── config/                       # Cấu hình server
+│   │   ├── db.js                     # Kết nối MongoDB Atlas
+│   │   └── jwt.js                    # Cấu hình JWT
+│   ├── controllers/                  # Xử lý logic nghiệp vụ
+│   │   ├── authController.js         # Đăng nhập, đăng ký, xác thực
+│   │   ├── userController.js         # Quản lý người dùng (thêm/sửa/xóa)
+│   │   ├── courseController.js       # Quản lý khóa học
+│   │   ├── enrollmentController.js   # Quản lý ghi danh
+│   │   └── analyticsController.js    # Phân tích AI và báo cáo
+│   ├── middleware/                   # Middleware
+│   │   ├── authMiddleware.js         # Kiểm tra JWT và phân quyền
+│   │   ├── errorMiddleware.js        # Xử lý lỗi
+│   │   └── loggerMiddleware.js       # Ghi log hoạt động
+│   ├── models/                       # Schema MongoDB
+│   │   ├── User.js                   # Schema người dùng
+│   │   ├── Course.js                 # Schema khóa học
+│   │   ├── Enrollment.js             # Schema ghi danh
+│   │   ├── Category.js               # Schema danh mục khóa học
+│   │   └── Analytics.js              # Schema dữ liệu phân tích
+│   ├── routes/                       # Định nghĩa API routes
+│   │   ├── authRoutes.js             # Route cho xác thực
+│   │   ├── userRoutes.js             # Route cho người dùng
+│   │   ├── courseRoutes.js           # Route cho khóa học
+│   │   ├── enrollmentRoutes.js       # Route cho ghi danh
+│   │   └── analyticsRoutes.js        # Route cho phân tích AI
+│   ├── services/                     # Service tích hợp bên ngoài
+│   │   ├── aiService.js              # Tích hợp AI Chatbot
+│   │   └── searchService.js          # Xử lý tìm kiếm nâng cao
+│   ├── utils/                        # Hàm tiện ích
+│   │   ├── logger.js                 # Ghi log hệ thống
+│   │   └── errorHandler.js           # Xử lý lỗi
+│   ├── app.js                        # Entry point server
+│   ├── Dockerfile                    # Container hóa back-end
+│   ├── package.json                  # Quản lý dependencies
+│   └── .env                          # Biến môi trường (MongoDB URI, JWT secret, v.v.)
+│
+├── docker-compose.yml                # Cấu hình Docker Compose
+├── README.md                         # Tài liệu dự án
+└── .gitignore                        # Bỏ qua file không cần thiết
